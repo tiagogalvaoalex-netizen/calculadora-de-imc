@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC Online Grátis | Calcule o Índice de Massa Corporal</title>
+    <meta name="description" content="Calcule o seu Índice de Massa Corporal (IMC) de forma rápida e gratuita. Descubra se o seu peso está dentro dos valores saudáveis com a nossa calculadora de IMC online.">
+    <meta name="keywords" content="calculadora IMC, índice de massa corporal, calcular IMC, IMC online, peso ideal, calculadora de peso, IMC grátis, saúde, obesidade, peso saudável">
+    <meta name="author" content="Calculadora de IMC">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="">
+    <meta property="og:title" content="Calculadora de IMC Online Grátis | Calcule o Índice de Massa Corporal">
+    <meta property="og:description" content="Calcule o seu IMC gratuitamente e descubra se o seu peso está saudável.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-blobs" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                    <rect width="36" height="36" rx="10" fill="url(#logoGrad)"/>
+                    <path d="M10 24V12h2.5l4.5 8 4.5-8H24v12h-2.5v-7.5L18 20.5l-3.5-6V24H10z" fill="#fff"/>
+                    <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#00CEC9"/></linearGradient></defs>
+                </svg>
+                <span>Calculadora de IMC</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ad Space Top -->
+    <div class="container">
+        <div class="ad-space" id="ad-top">
+            <span>Espaço Publicitário</span>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="hero">
+            <h1 class="gradient-text">Calculadora de IMC</h1>
+            <p class="hero-subtitle">Calcule o seu Índice de Massa Corporal de forma rápida e gratuita. Descubra se o seu peso está dentro dos valores recomendados.</p>
+        </section>
+
+        <section class="calculator-section">
+            <div class="card calculator-card">
+                <div class="card-top-bar"></div>
+                <h2>Calcule o seu IMC</h2>
+                <form id="bmi-form" autocomplete="off">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="peso">Peso (kg)</label>
+                            <input type="number" id="peso" class="form-input" placeholder="Ex: 70" min="20" max="350" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="altura">Altura (cm)</label>
+                            <input type="number" id="altura" class="form-input" placeholder="Ex: 175" min="50" max="280" step="0.1" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-calculate" id="btn-calcular">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/><line x1="14" y1="18" x2="16" y2="18"/></svg>
+                        Calcular IMC
+                    </button>
+                </form>
+
+                <div id="resultado" class="result-container hidden">
+                    <div class="result-header">
+                        <span class="result-label">O seu IMC é</span>
+                        <span class="result-value gradient-text" id="imc-valor"></span>
+                    </div>
+                    <div class="result-classification" id="imc-classificacao"></div>
+                    <div class="result-message" id="imc-mensagem"></div>
+                    <div class="bmi-meter">
+                        <div class="meter-bar">
+                            <div class="meter-fill" id="meter-fill"></div>
+                            <div class="meter-pointer" id="meter-pointer">
+                                <span class="pointer-value" id="pointer-value"></span>
+                            </div>
+                        </div>
+                        <div class="meter-labels">
+                            <span>16</span>
+                            <span>18.5</span>
+                            <span>25</span>
+                            <span>30</span>
+                            <span>35</span>
+                            <span>40+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ad Space Middle -->
+        <div class="ad-space" id="ad-middle">
+            <span>Espaço Publicitário</span>
+        </div>
+
+        <section class="table-section">
+            <div class="card">
+                <div class="card-top-bar"></div>
+                <h2>Tabela de Referência do IMC</h2>
+                <p class="section-desc">Consulte abaixo as classificações do Índice de Massa Corporal segundo a Organização Mundial de Saúde (OMS).</p>
+                <div class="table-wrapper">
+                    <table class="bmi-table">
+                        <thead>
+                            <tr>
+                                <th>Classificação</th>
+                                <th>IMC (kg/m²)</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge badge-blue">Magreza grave</span></td>
+                                <td>&lt; 16,0</td>
+                                <td>Risco muito elevado</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-blue">Magreza moderada</span></td>
+                                <td>16,0 – 16,9</td>
+                                <td>Risco elevado</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-blue">Magreza leve</span></td>
+                                <td>17,0 – 18,4</td>
+                                <td>Risco moderado</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-green">Peso normal</span></td>
+                                <td>18,5 – 24,9</td>
+                                <td>Saudável</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-yellow">Sobrepeso</span></td>
+                                <td>25,0 – 29,9</td>
+                                <td>Risco aumentado</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-orange">Obesidade grau I</span></td>
+                                <td>30,0 – 34,9</td>
+                                <td>Risco elevado</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-red">Obesidade grau II</span></td>
+                                <td>35,0 – 39,9</td>
+                                <td>Risco muito elevado</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-red">Obesidade grau III</span></td>
+                                <td>≥ 40,0</td>
+                                <td>Risco extremo</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="seo-section">
+            <div class="card">
+                <div class="card-top-bar"></div>
+                <h2>O que é o IMC?</h2>
+                <div class="seo-content">
+                    <p>O <strong>Índice de Massa Corporal (IMC)</strong> é uma medida internacional utilizada para avaliar se uma pessoa se encontra dentro do peso considerado saudável. Desenvolvido pelo matemático belga Adolphe Quetelet no século XIX, o IMC é calculado através da divisão do peso (em quilogramas) pela altura (em metros) ao quadrado.</p>
+                    <p>Esta ferramenta é amplamente utilizada por profissionais de saúde em todo o mundo como um indicador rápido e acessível do estado nutricional. A <strong>Organização Mundial de Saúde (OMS)</strong> utiliza o IMC como referência para classificar o peso corporal em diferentes categorias, desde a magreza até à obesidade.</p>
+
+                    <h3>Como se calcula o IMC?</h3>
+                    <p>A fórmula do IMC é bastante simples:</p>
+                    <div class="formula-box">
+                        <strong>IMC = Peso (kg) ÷ Altura² (m)</strong>
+                    </div>
+                    <p>Por exemplo, uma pessoa com 70 kg e 1,75 m de altura terá um IMC de: 70 ÷ (1,75 × 1,75) = 70 ÷ 3,0625 = <strong>22,86 kg/m²</strong>, o que corresponde a um peso normal.</p>
+
+                    <h3>Limitações do IMC</h3>
+                    <p>Embora seja uma ferramenta útil e prática, o IMC apresenta algumas limitações importantes que devem ser consideradas:</p>
+                    <ul>
+                        <li><strong>Não distingue massa muscular de gordura:</strong> Atletas e pessoas com grande massa muscular podem apresentar um IMC elevado sem terem excesso de gordura corporal.</li>
+                        <li><strong>Não considera a distribuição de gordura:</strong> A gordura abdominal (visceral) é mais prejudicial do que a gordura noutras zonas do corpo, e o IMC não avalia essa diferença.</li>
+                        <li><strong>Variações por idade e sexo:</strong> O IMC não tem em conta as diferenças naturais na composição corporal entre homens e mulheres, nem as alterações que ocorrem com o envelhecimento.</li>
+                        <li><strong>Não adequado para crianças:</strong> Para crianças e adolescentes, devem ser utilizados percentis de IMC específicos para a idade e o sexo.</li>
+                    </ul>
+                    <p>Por estas razões, o IMC deve ser utilizado como um ponto de partida e não como diagnóstico definitivo. É sempre aconselhável consultar um médico ou nutricionista para uma avaliação completa do estado de saúde.</p>
+
+                    <h3>Peso ideal e saúde</h3>
+                    <p>Manter um peso saudável é fundamental para a prevenção de diversas doenças crónicas, incluindo diabetes tipo 2, doenças cardiovasculares, hipertensão arterial e alguns tipos de cancro. Uma alimentação equilibrada, aliada à prática regular de exercício físico, são os pilares fundamentais para alcançar e manter um peso adequado.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="card">
+                <div class="card-top-bar"></div>
+                <h2>Perguntas Frequentes sobre o IMC</h2>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <span>Qual é o IMC ideal?</span>
+                            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>O IMC considerado ideal situa-se entre 18,5 e 24,9 kg/m². Este intervalo está associado a um menor risco de desenvolvimento de doenças relacionadas com o peso. No entanto, o valor ideal pode variar ligeiramente consoante a idade, o sexo e a composição corporal de cada pessoa.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <span>O IMC é fiável para atletas?</span>
+                            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Para atletas e pessoas com elevada massa muscular, o IMC pode não ser o indicador mais adequado. Como o músculo é mais denso do que a gordura, estas pessoas podem apresentar um IMC elevado sem terem excesso de gordura. Nestes casos, é recomendável complementar o IMC com outras medições, como a percentagem de gordura corporal ou a circunferência da cintura.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <span>Com que frequência devo calcular o meu IMC?</span>
+                            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Não existe uma regra fixa, mas calcular o IMC uma vez por mês pode ajudar a acompanhar a evolução do peso. Se estiver a seguir um programa de perda ou ganho de peso, poderá querer calcular com mais frequência. O mais importante é não se obsessionar com o número e focar-se em hábitos de vida saudáveis.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <span>O IMC é aplicável a crianças e idosos?</span>
+                            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Para crianças e adolescentes (dos 2 aos 19 anos), o IMC é interpretado de forma diferente, utilizando percentis específicos para a idade e o sexo. Nos idosos, os limites do IMC podem ser ligeiramente mais elevados, uma vez que um IMC entre 25 e 27 pode ser considerado normal para pessoas com mais de 65 anos, devido às alterações naturais na composição corporal.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <span>Que outros indicadores devo considerar além do IMC?</span>
+                            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Além do IMC, existem outros indicadores úteis para avaliar a saúde relacionada com o peso: a <strong>circunferência da cintura</strong> (valores acima de 94 cm para homens e 80 cm para mulheres indicam risco acrescido), a <strong>relação cintura-anca</strong>, a <strong>percentagem de gordura corporal</strong> e análises clínicas como colesterol, glicemia e pressão arterial. Uma avaliação completa deve incluir vários destes parâmetros.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ad Space Bottom -->
+        <div class="ad-space" id="ad-bottom">
+            <span>Espaço Publicitário</span>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Calculadora de IMC. Todos os direitos reservados.</p>
+            <p class="footer-note">Esta ferramenta é apenas para fins informativos e não substitui aconselhamento médico profissional.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
